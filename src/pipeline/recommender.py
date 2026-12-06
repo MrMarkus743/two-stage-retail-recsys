@@ -52,6 +52,11 @@ class TwoStageRecommender:
             )
 
         if id_to_idx is not None and idx_to_id is not None:
+            if len(id_to_idx) != len(idx_to_id):
+                raise ValueError(
+                    f"id_to_idx and idx_to_id size mismatch: {len(id_to_idx)} vs {len(idx_to_id)}"
+                )
+
             for product_id, matrix_idx in id_to_idx.items():
                 if idx_to_id.get(matrix_idx) != product_id:
                     raise ValueError("ID mappings are not inverse to each other")
