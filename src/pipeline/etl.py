@@ -1,8 +1,5 @@
-"""Streaming Out-of-Core ETL pipeline using Polars.
 
-Joins transactions with order metadata, enforces aggressive downcasting,
-eliminates rare items and single-item baskets, and outputs compressed Parquet.
-"""
+"""ETL pipeline for preparing Instacart basket interactions."""
 
 import logging
 import time
@@ -10,7 +7,6 @@ from pathlib import Path
 
 import polars as pl
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
 ORDER_PRODUCTS_SCHEMA = {
@@ -26,42 +22,95 @@ ORDERS_SCHEMA = {
     "order_number": pl.UInt8,
 }
 
+INTERACTION_COLUMNS = [
+    "order_id",
+    "user_id",
+    "product_id",
+    "add_to_cart_order",
+    "order_number",
+    "reordered",
+]
+
 
 def build_interactions_pipeline(
     order_products_path: str | Path,
     orders_path: str | Path,
     min_basket_size: int = 2,
-    min_product_frequency: int = 10,
 ) -> pl.LazyFrame:
-    """Builds a lazy computation graph for Instacart transactions."""
-    products_lf = pl.scan_csv(
+    """Build a lazy pipeline for clean basket interactions."""
+    if min_basket_size < 1:
+        raise ValueError("min_basket_size must be at least 1")
+
+    products = pl.scan_csv(
         order_products_path,
         schema_overrides=ORDER_PRODUCTS_SCHEMA,
     )
-    orders_lf = pl.scan_csv(
-        orders_path,
-        schema_overrides=ORDERS_SCHEMA,
-    ).select(["order_id", "user_id", "order_number"])
 
-    df = products_lf.join(orders_lf, on="order_id", how="inner")
+    orders = (
+        pl.scan_csv(
+            orders_path,
+            schema_overrides=ORDERS_SCHEMA,
+        )
+        .select(["order_id", "user_id", "order_number"])
+    )
 
-    # ШАГ 1: удаляем редкие товары по глобальной частоте
-    if min_product_frequency > 1:
-        df = df.filter(pl.len().over("product_id") >= min_product_frequency)
+    interactions = products.join(orders, on="order_id", how="inner")
 
-    # ШАГ 2: удаляем корзины, деградировавшие после фильтрации товаров
+    interactions = interactions.unique(
+        subset=["order_id", "product_id"],
+        keep="first",
+    )
+
     if min_basket_size > 1:
-        df = df.filter(pl.len().over("order_id") >= min_basket_size)
+        interactions = interactions.filter(
+            pl.len().over("order_id") >= min_basket_size
+        )
 
-    return df.select(
-        [
-            "order_id",
-            "user_id",
-            "product_id",
-            "add_to_cart_order",
-            "order_number",
-            "reordered",
-        ]
+    return interactions.select(INTERACTION_COLUMNS)
+
+
+def create_basket_sample(
+    input_path: Path,
+    output_path: Path,
+    sample_baskets: int,
+    seed: int = 42,
+) -> None:
+    """Create a deterministic sample containing complete baskets."""
+    if sample_baskets < 1:
+        raise ValueError("sample_baskets must be positive")
+
+    source = pl.scan_parquet(input_path)
+
+    selected_orders = (
+        source.select("order_id")
+        .unique()
+        .with_columns(
+            pl.col("order_id")
+            .cast(pl.UInt64)
+            .mul(2_654_435_761)
+            .add(seed)
+            .mod(2**64)
+            .alias("_sample_key")
+        )
+        .sort("_sample_key")
+        .limit(sample_baskets)
+        .select("order_id")
+        .collect()
+    )
+
+    sample = source.join(
+        selected_orders.lazy(),
+        on="order_id",
+        how="inner",
+    )
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    sample.sink_parquet(output_path, compression="zstd")
+
+    logger.info(
+        "Created basket sample: %s (%d baskets)",
+        output_path,
+        len(selected_orders),
     )
 
 
@@ -69,49 +118,47 @@ def run_etl(
     order_products_path: Path | str,
     orders_path: Path | str,
     output_parquet_path: Path | str = "data/processed/interactions.parquet",
-    sample_output_path: Path | str = "data/sample/interactions_sample.parquet",
+    sample_output_path: Path | str | None = "data/sample/interactions_sample.parquet",
     min_basket_size: int = 2,
-    min_product_frequency: int = 10,
-    sample_size: int = 1_000,
+    sample_baskets: int = 100,
 ) -> None:
-    """Executes the pipeline, saves target Parquet and generates a CI sample."""
+    """Prepare interactions and optionally create a basket-level sample."""
     start_time = time.perf_counter()
-    out_file = Path(output_parquet_path)
-    out_file.parent.mkdir(parents=True, exist_ok=True)
 
-    logger.info("Initializing lazy execution graph...")
-    pipeline_lf = build_interactions_pipeline(
+    output_file = Path(output_parquet_path)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+
+    logger.info("Building interaction pipeline")
+
+    pipeline = build_interactions_pipeline(
         order_products_path=order_products_path,
         orders_path=orders_path,
         min_basket_size=min_basket_size,
-        min_product_frequency=min_product_frequency,
     )
 
-    logger.info("Streaming dataset to %s...", out_file)
-    pipeline_lf.sink_parquet(
-        out_file,
+    logger.info("Writing interactions to %s", output_file)
+
+    pipeline.sink_parquet(
+        output_file,
         compression="zstd",
         compression_level=3,
         row_group_size=100_000,
     )
 
-    elapsed_time = time.perf_counter() - start_time
-    file_size_mb = out_file.stat().st_size / (1024 * 1024)
-    logger.info("ETL completed in %.2f s. File size: %.2f MB", elapsed_time, file_size_mb)
+    file_size_mb = output_file.stat().st_size / (1024 * 1024)
+    elapsed = time.perf_counter() - start_time
 
-    # Генерация детерминированного сэмпла из готового Parquet без повторного чтения CSV
+    logger.info(
+        "ETL completed in %.2f s. File size: %.2f MB",
+        elapsed,
+        file_size_mb,
+    )
+
     if sample_output_path:
-        sample_file = Path(sample_output_path)
-        sample_file.parent.mkdir(parents=True, exist_ok=True)
-
-        sample_df = pl.read_parquet(out_file, n_rows=min(sample_size, 1_000))
-        sample_df.write_parquet(sample_file, compression="zstd")
-        sample_size_kb = sample_file.stat().st_size / 1024
-        logger.info(
-            "Created CI sample at %s (%d rows, %.2f KB)",
-            sample_file,
-            len(sample_df),
-            sample_size_kb,
+        create_basket_sample(
+            input_path=output_file,
+            output_path=Path(sample_output_path),
+            sample_baskets=sample_baskets,
         )
 
 
