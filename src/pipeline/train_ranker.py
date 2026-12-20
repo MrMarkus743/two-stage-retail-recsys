@@ -1,4 +1,5 @@
 """Train the LightGBM LambdaRank candidate ranker."""
+
 from __future__ import annotations
 
 import argparse
@@ -37,8 +38,7 @@ def _load_split(input_path: Path, validation_fraction: float, seed: int):
         .with_columns(
             (
                 (
-                    pl.col("order_id").cast(pl.UInt64)
-                    * TRAIN_VALIDATION_HASH_MULTIPLIER
+                    pl.col("order_id").cast(pl.UInt64) * TRAIN_VALIDATION_HASH_MULTIPLIER
                     + seed % HASH_MODULUS
                 )
                 % HASH_MODULUS
@@ -47,11 +47,15 @@ def _load_split(input_path: Path, validation_fraction: float, seed: int):
     )
     train = (
         data.filter(pl.col("_split_bucket") < threshold)
-        .drop("_split_bucket").sort("order_id").collect()
+        .drop("_split_bucket")
+        .sort("order_id")
+        .collect()
     )
     validation = (
         data.filter(pl.col("_split_bucket") >= threshold)
-        .drop("_split_bucket").sort("order_id").collect()
+        .drop("_split_bucket")
+        .sort("order_id")
+        .collect()
     )
     if train.is_empty() or validation.is_empty():
         raise ValueError("Train or validation split is empty")
@@ -62,10 +66,12 @@ def _to_training_arrays(frame: pl.DataFrame):
     """Convert sorted rows to features, labels and query-group sizes."""
     order_ids = frame.get_column("order_id").to_numpy()
     _, group_sizes = np.unique(order_ids, return_counts=True)
-    features = pd.DataFrame({
-        "retrieval_score": frame.get_column("retrieval_score").cast(pl.Float32).to_numpy(),
-        "basket_size": frame.get_column("basket_size").cast(pl.Float32).to_numpy(),
-    })
+    features = pd.DataFrame(
+        {
+            "retrieval_score": frame.get_column("retrieval_score").cast(pl.Float32).to_numpy(),
+            "basket_size": frame.get_column("basket_size").cast(pl.Float32).to_numpy(),
+        }
+    )
     labels = frame.get_column("label").cast(pl.UInt8).to_numpy()
     if int(group_sizes.sum()) != len(labels):
         raise ValueError("Group sizes do not match the number of labels")
@@ -77,8 +83,8 @@ def _ndcg_at_k(labels: np.ndarray, scores: np.ndarray, groups: list[int], k: int
     values = []
     offset = 0
     for group_size in groups:
-        group_labels = labels[offset:offset + group_size]
-        group_scores = scores[offset:offset + group_size]
+        group_labels = labels[offset : offset + group_size]
+        group_scores = scores[offset : offset + group_size]
         offset += group_size
         order = np.argsort(-group_scores, kind="stable")
         positive_ranks = np.flatnonzero(group_labels[order] == 1)
@@ -109,24 +115,33 @@ def train_ranker(
     total_baskets = train_baskets + validation_baskets
     LOGGER.info(
         "Rows: train=%s, validation=%s | baskets: train=%s (%.1f%%), validation=%s (%.1f%%)",
-        f"{train_frame.height:,}", f"{validation_frame.height:,}",
-        f"{train_baskets:,}", 100 * train_baskets / total_baskets,
-        f"{validation_baskets:,}", 100 * validation_baskets / total_baskets,
+        f"{train_frame.height:,}",
+        f"{validation_frame.height:,}",
+        f"{train_baskets:,}",
+        100 * train_baskets / total_baskets,
+        f"{validation_baskets:,}",
+        100 * validation_baskets / total_baskets,
     )
 
     train_features, train_labels, train_groups = _to_training_arrays(train_frame)
-    validation_features, validation_labels, validation_groups = _to_training_arrays(validation_frame)
+    validation_features, validation_labels, validation_groups = _to_training_arrays(
+        validation_frame
+    )
     del train_frame, validation_frame
 
-    ranker = CandidateRanker(params={
-        "n_estimators": n_estimators,
-        "n_jobs": n_jobs,
-        "eval_at": [10, 20],
-        "verbosity": -1,
-    })
+    ranker = CandidateRanker(
+        params={
+            "n_estimators": n_estimators,
+            "n_jobs": n_jobs,
+            "eval_at": [10, 20],
+            "verbosity": -1,
+        }
+    )
     LOGGER.info(
         "Training LambdaRank: %d features, %s train rows, %s validation rows",
-        train_features.shape[1], f"{len(train_labels):,}", f"{len(validation_labels):,}",
+        train_features.shape[1],
+        f"{len(train_labels):,}",
+        f"{len(validation_labels):,}",
     )
     ranker.fit(
         features=train_features,
@@ -173,9 +188,12 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
     train_ranker(
-        input_path=args.input, output_path=args.output,
-        validation_fraction=args.validation_fraction, seed=args.seed,
-        n_jobs=args.n_jobs, n_estimators=args.n_estimators,
+        input_path=args.input,
+        output_path=args.output,
+        validation_fraction=args.validation_fraction,
+        seed=args.seed,
+        n_jobs=args.n_jobs,
+        n_estimators=args.n_estimators,
         early_stopping_rounds=args.early_stopping_rounds,
     )
 

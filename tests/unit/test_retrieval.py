@@ -1,4 +1,3 @@
-
 """Unit tests for candidate retrieval."""
 
 import json

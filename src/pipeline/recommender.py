@@ -75,19 +75,11 @@ class TwoStageRecommender:
 
         if not isinstance(raw_metadata, dict):
             raise ValueError("Catalog metadata artifact must contain a JSON object")
-        if (
-            not isinstance(popular_payload, dict)
-            or "top_popular" not in popular_payload
-        ):
+        if not isinstance(popular_payload, dict) or "top_popular" not in popular_payload:
             raise ValueError("Popular products artifact is missing 'top_popular'")
 
-        metadata = {
-            int(product_id): item
-            for product_id, item in raw_metadata.items()
-        }
-        top_popular = [
-            int(product_id) for product_id in popular_payload["top_popular"]
-        ]
+        metadata = {int(product_id): item for product_id, item in raw_metadata.items()}
+        top_popular = [int(product_id) for product_id in popular_payload["top_popular"]]
         catalog = CatalogRepository(metadata=metadata, top_popular=top_popular)
 
         return cls(

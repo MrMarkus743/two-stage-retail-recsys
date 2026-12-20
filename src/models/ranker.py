@@ -1,4 +1,3 @@
-
 """Learning-to-rank model for recommendation candidates."""
 
 from collections.abc import Sequence
@@ -103,7 +102,7 @@ class CandidateRanker:
                         lgb.early_stopping(
                             stopping_rounds=early_stopping_rounds,
                             verbose=False,
-                        )
+                        ),
                     ],
                 }
             )

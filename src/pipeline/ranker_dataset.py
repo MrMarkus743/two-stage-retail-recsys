@@ -39,20 +39,13 @@ def _split_baskets(
 
     keyed = interactions.with_columns(
         (
-            (
-                pl.col("order_id").cast(pl.UInt64) * SPLIT_MULTIPLIER
-                + seed % bucket_count
-            )
+            (pl.col("order_id").cast(pl.UInt64) * SPLIT_MULTIPLIER + seed % bucket_count)
             % bucket_count
         ).alias("_split_bucket")
     )
 
-    retrieval_fit = keyed.filter(
-        pl.col("_split_bucket") < threshold
-    ).drop("_split_bucket")
-    ranker_examples = keyed.filter(
-        pl.col("_split_bucket") >= threshold
-    ).drop("_split_bucket")
+    retrieval_fit = keyed.filter(pl.col("_split_bucket") < threshold).drop("_split_bucket")
+    ranker_examples = keyed.filter(pl.col("_split_bucket") >= threshold).drop("_split_bucket")
     return retrieval_fit, ranker_examples
 
 
@@ -92,10 +85,7 @@ def _top_k_from_csr_row(
 
     order = np.lexsort((product_ids[selected], -scores[selected]))
     selected = selected[order]
-    return [
-        (int(product_ids[position]), float(scores[position]))
-        for position in selected
-    ]
+    return [(int(product_ids[position]), float(scores[position])) for position in selected]
 
 
 def _retrieve_batch(
@@ -178,9 +168,8 @@ def generate_ranker_dataset(
 
     started_at = time.perf_counter()
     logger.info("Reading training interactions from %s", source_path)
-    interactions = (
-        pl.read_parquet(source_path, columns=["order_id", "product_id"])
-        .unique(subset=["order_id", "product_id"])
+    interactions = pl.read_parquet(source_path, columns=["order_id", "product_id"]).unique(
+        subset=["order_id", "product_id"]
     )
     retrieval_fit, ranker_examples = _split_baskets(
         interactions, seed=seed, retrieval_fraction=retrieval_fraction
@@ -265,9 +254,7 @@ def generate_ranker_dataset(
                     short_baskets += 1
                     continue
 
-                target_position = _target_index(
-                    int(basket_order_id), len(basket), seed
-                )
+                target_position = _target_index(int(basket_order_id), len(basket), seed)
                 target_product = basket[target_position]
                 visible_basket = basket[:target_position] + basket[target_position + 1 :]
                 batch_baskets.append(
@@ -296,9 +283,7 @@ def generate_ranker_dataset(
                     batch_baskets, candidates_batch, strict=True
                 ):
                     processed_baskets += 1
-                    if not any(
-                        product_id == target_product for product_id, _ in candidates
-                    ):
+                    if not any(product_id == target_product for product_id, _ in candidates):
                         continue
                     positive_groups += 1
                     for product_id, score in candidates:
@@ -342,9 +327,7 @@ def generate_ranker_dataset(
 
         flush_output()
         if part_index == 0:
-            pl.DataFrame(schema=OUTPUT_SCHEMA).write_parquet(
-                destination, compression="zstd"
-            )
+            pl.DataFrame(schema=OUTPUT_SCHEMA).write_parquet(destination, compression="zstd")
         else:
             pl.scan_parquet(str(parts_dir / "part-*.parquet")).sink_parquet(
                 destination, compression="zstd"

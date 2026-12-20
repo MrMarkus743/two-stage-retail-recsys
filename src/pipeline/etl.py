@@ -1,4 +1,3 @@
-
 """ETL pipeline for preparing Instacart basket interactions."""
 
 import logging
@@ -46,13 +45,10 @@ def build_interactions_pipeline(
         schema_overrides=ORDER_PRODUCTS_SCHEMA,
     )
 
-    orders = (
-        pl.scan_csv(
-            orders_path,
-            schema_overrides=ORDERS_SCHEMA,
-        )
-        .select(["order_id", "user_id", "order_number"])
-    )
+    orders = pl.scan_csv(
+        orders_path,
+        schema_overrides=ORDERS_SCHEMA,
+    ).select(["order_id", "user_id", "order_number"])
 
     interactions = products.join(orders, on="order_id", how="inner")
 
@@ -62,9 +58,7 @@ def build_interactions_pipeline(
     )
 
     if min_basket_size > 1:
-        interactions = interactions.filter(
-            pl.len().over("order_id") >= min_basket_size
-        )
+        interactions = interactions.filter(pl.len().over("order_id") >= min_basket_size)
 
     return interactions.select(INTERACTION_COLUMNS)
 

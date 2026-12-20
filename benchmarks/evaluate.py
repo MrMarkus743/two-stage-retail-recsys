@@ -96,9 +96,7 @@ def build_recommender(
     # Stable tie-breaking makes the baseline deterministic.
     top_popular = [
         product_id
-        for product_id, _ in sorted(
-            product_frequency.items(), key=lambda pair: (-pair[1], pair[0])
-        )
+        for product_id, _ in sorted(product_frequency.items(), key=lambda pair: (-pair[1], pair[0]))
     ]
 
     # Evaluation uses raw retrieval only; metadata is intentionally neutral.
@@ -245,9 +243,7 @@ def run_evaluation(
         if len(set(products)) >= 2
     ]
     if len(baskets) < n_folds:
-        raise ValueError(
-            f"Not enough valid baskets ({len(baskets)}) for {n_folds}-fold evaluation"
-        )
+        raise ValueError(f"Not enough valid baskets ({len(baskets)}) for {n_folds}-fold evaluation")
 
     rng = random.Random(seed)
     rng.shuffle(baskets)

@@ -1,4 +1,3 @@
-
 """Candidate retrieval for basket completion using item-item co-occurrence."""
 
 import json
@@ -26,12 +25,10 @@ class CandidateRetriever:
 
         self._matrix = cooccurrence_matrix
         self._item_to_idx = {
-            int(product_id): int(matrix_idx)
-            for product_id, matrix_idx in item_to_idx.items()
+            int(product_id): int(matrix_idx) for product_id, matrix_idx in item_to_idx.items()
         }
         self._idx_to_item = {
-            int(matrix_idx): int(product_id)
-            for matrix_idx, product_id in idx_to_item.items()
+            int(matrix_idx): int(product_id) for matrix_idx, product_id in idx_to_item.items()
         }
 
         self._validate_mappings()
@@ -143,21 +140,14 @@ class CandidateRetriever:
             if remaining < tied_indices.size:
                 tied_ids = candidate_ids[tied_indices]
                 chosen_ties = np.argpartition(tied_ids, remaining - 1)[:remaining]
-                selected = np.concatenate(
-                    (above_indices, tied_indices[chosen_ties])
-                )
+                selected = np.concatenate((above_indices, tied_indices[chosen_ties]))
             else:
                 selected = np.concatenate((above_indices, tied_indices))
         else:
             selected = np.arange(candidate_count)
 
         # Sort only the final Top-K; ties are resolved by ascending product ID.
-        order = np.lexsort(
-            (candidate_ids[selected], -candidate_scores[selected])
-        )
+        order = np.lexsort((candidate_ids[selected], -candidate_scores[selected]))
         selected = selected[order]
 
-        return [
-            (int(candidate_ids[index]), float(candidate_scores[index]))
-            for index in selected
-        ]
+        return [(int(candidate_ids[index]), float(candidate_scores[index])) for index in selected]

@@ -28,12 +28,7 @@ def synthetic_data(tmp_path: Path) -> tuple[Path, Path]:
         encoding="utf-8",
     )
     orders_csv.write_text(
-        "order_id,user_id,order_number\n"
-        "1,501,1\n"
-        "2,502,1\n"
-        "3,501,2\n"
-        "4,501,3\n"
-        "5,502,2\n",
+        "order_id,user_id,order_number\n1,501,1\n2,502,1\n3,501,2\n4,501,3\n5,502,2\n",
         encoding="utf-8",
     )
     return products_csv, orders_csv
@@ -44,9 +39,7 @@ def test_pipeline_schema_and_deduplication(
 ) -> None:
     """Check output dtypes and uniqueness of products within each basket."""
     products_csv, orders_csv = synthetic_data
-    result = build_interactions_pipeline(
-        products_csv, orders_csv, min_basket_size=1
-    ).collect()
+    result = build_interactions_pipeline(products_csv, orders_csv, min_basket_size=1).collect()
 
     assert result.schema == {
         "order_id": pl.UInt32,
@@ -56,12 +49,8 @@ def test_pipeline_schema_and_deduplication(
         "order_number": pl.UInt8,
         "reordered": pl.UInt8,
     }
-    assert result.select(
-        pl.struct(["order_id", "product_id"]).n_unique()
-    ).item() == result.height
-    assert result.filter(
-        (pl.col("order_id") == 1) & (pl.col("product_id") == 101)
-    ).height == 1
+    assert result.select(pl.struct(["order_id", "product_id"]).n_unique()).item() == result.height
+    assert result.filter((pl.col("order_id") == 1) & (pl.col("product_id") == 101)).height == 1
 
 
 def test_pipeline_filters_undersized_baskets_but_keeps_rare_products(
@@ -69,9 +58,7 @@ def test_pipeline_filters_undersized_baskets_but_keeps_rare_products(
 ) -> None:
     """Keep baskets with at least two items and do not frequency-filter items."""
     products_csv, orders_csv = synthetic_data
-    result = build_interactions_pipeline(
-        products_csv, orders_csv, min_basket_size=2
-    ).collect()
+    result = build_interactions_pipeline(products_csv, orders_csv, min_basket_size=2).collect()
 
     assert set(result["order_id"].unique().to_list()) == {1, 3}
     assert 999 in result["product_id"].to_list()
@@ -84,9 +71,7 @@ def test_pipeline_rejects_invalid_minimum_basket_size(
     """Reject a non-positive minimum basket size."""
     products_csv, orders_csv = synthetic_data
     with pytest.raises(ValueError, match="min_basket_size must be at least 1"):
-        build_interactions_pipeline(
-            products_csv, orders_csv, min_basket_size=0
-        )
+        build_interactions_pipeline(products_csv, orders_csv, min_basket_size=0)
 
 
 def test_run_etl_writes_parquet_and_complete_basket_sample(
@@ -121,9 +106,7 @@ def test_run_etl_writes_parquet_and_complete_basket_sample(
     assert sample_sizes.equals(full_sizes)
 
 
-def test_run_etl_can_skip_sample(
-    synthetic_data: tuple[Path, Path], tmp_path: Path
-) -> None:
+def test_run_etl_can_skip_sample(synthetic_data: tuple[Path, Path], tmp_path: Path) -> None:
     """Allow generating processed Parquet without creating a sample."""
     products_csv, orders_csv = synthetic_data
     output_path = tmp_path / "interactions.parquet"

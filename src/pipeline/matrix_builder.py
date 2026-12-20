@@ -1,4 +1,3 @@
-
 """Build and serialize an item-item co-occurrence CSR matrix."""
 
 import json
@@ -18,29 +17,14 @@ def build_index_mappings(
 ) -> tuple[dict[int, int], dict[int, int]]:
     """Build mappings between product IDs and contiguous matrix indices."""
     if isinstance(df, pl.LazyFrame):
-        unique_products = (
-            df.select("product_id")
-            .unique()
-            .sort("product_id")
-            .collect()
-        )
+        unique_products = df.select("product_id").unique().sort("product_id").collect()
     else:
-        unique_products = (
-            df.select("product_id")
-            .unique()
-            .sort("product_id")
-        )
+        unique_products = df.select("product_id").unique().sort("product_id")
 
     product_ids = unique_products["product_id"].to_list()
 
-    item_to_idx = {
-        int(product_id): index
-        for index, product_id in enumerate(product_ids)
-    }
-    idx_to_item = {
-        index: product_id
-        for product_id, index in item_to_idx.items()
-    }
+    item_to_idx = {int(product_id): index for index, product_id in enumerate(product_ids)}
+    idx_to_item = {index: product_id for product_id, index in item_to_idx.items()}
 
     return item_to_idx, idx_to_item
 
@@ -53,17 +37,9 @@ def build_cooccurrence_matrix(
     if not item_to_idx:
         raise ValueError("Cannot build a matrix without products")
 
-    interactions = (
-        df.select(["order_id", "product_id"])
-        .unique(subset=["order_id", "product_id"])
-    )
+    interactions = df.select(["order_id", "product_id"]).unique(subset=["order_id", "product_id"])
 
-    orders = (
-        interactions.select("order_id")
-        .unique()
-        .sort("order_id")
-        .with_row_index("order_idx")
-    )
+    orders = interactions.select("order_id").unique().sort("order_id").with_row_index("order_idx")
 
     items = pl.DataFrame(
         {
@@ -76,10 +52,8 @@ def build_cooccurrence_matrix(
         },
     )
 
-    indexed = (
-        interactions
-        .join(orders, on="order_id", how="inner")
-        .join(items, on="product_id", how="inner")
+    indexed = interactions.join(orders, on="order_id", how="inner").join(
+        items, on="product_id", how="inner"
     )
 
     row_indices = indexed["order_idx"].to_numpy()
@@ -143,10 +117,7 @@ def run_matrix_builder(
 
     indices_payload = {
         "item_to_idx": item_to_idx,
-        "idx_to_item": {
-            str(index): product_id
-            for index, product_id in idx_to_item.items()
-        },
+        "idx_to_item": {str(index): product_id for index, product_id in idx_to_item.items()},
     }
 
     logger.info("Saving index mappings to %s", indices_file)
@@ -158,8 +129,7 @@ def run_matrix_builder(
     matrix_size_mb = matrix_file.stat().st_size / (1024 * 1024)
 
     logger.info(
-        "Matrix build completed in %.2f s. Shape: %s, "
-        "non-zeros: %d, size: %.2f MB",
+        "Matrix build completed in %.2f s. Shape: %s, non-zeros: %d, size: %.2f MB",
         elapsed,
         matrix.shape,
         matrix.nnz,

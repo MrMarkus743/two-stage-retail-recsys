@@ -1,4 +1,3 @@
-
 """Deterministic basket-level train/validation/test split."""
 
 import json
@@ -66,9 +65,7 @@ def run_split(
     for split_name in SPLIT_RATIOS:
         output_path = output_dir / f"{split_name}.parquet"
 
-        split_pipeline.filter(
-            pl.col("split") == split_name
-        ).drop("split").sink_parquet(
+        split_pipeline.filter(pl.col("split") == split_name).drop("split").sink_parquet(
             output_path,
             compression="zstd",
             compression_level=3,
@@ -85,9 +82,7 @@ def run_split(
             .row(0, named=True)
         )
 
-        statistics[split_name] = {
-            key: int(value) for key, value in stats.items()
-        }
+        statistics[split_name] = {key: int(value) for key, value in stats.items()}
 
         logger.info(
             "%s: %d baskets, %d rows, %d users",

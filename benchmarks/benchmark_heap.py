@@ -22,25 +22,19 @@ def _make_candidates(size: int, seed: int) -> list[tuple[int, float]]:
     return [(item_id, rng.random()) for item_id in range(size)]
 
 
-def _heap_top_k(
-    candidates: list[tuple[int, float]], k: int
-) -> list[tuple[int, float]]:
+def _heap_top_k(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
     selector = TopKHeapSelector(k=k)
     for item_id, score in candidates:
         selector.push(item_id, score)
     return selector.get_top_k()
 
 
-def _sort_top_k(
-    candidates: list[tuple[int, float]], k: int
-) -> list[tuple[int, float]]:
+def _sort_top_k(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
     # Match the project's tie-break: higher score first, then lower item_id.
     return sorted(candidates, key=lambda item: (-item[1], item[0]))[:k]
 
 
-def _stdlib_heap_top_k(
-    candidates: list[tuple[int, float]], k: int
-) -> list[tuple[int, float]]:
+def _stdlib_heap_top_k(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
     return heapq.nlargest(k, candidates, key=lambda item: (item[1], -item[0]))
 
 
@@ -103,9 +97,7 @@ def benchmark_heap_vs_sort(
 
         heap_ms = _measure_ms(_heap_top_k, candidates, effective_k, repeats)
         sort_ms = _measure_ms(_sort_top_k, candidates, effective_k, repeats)
-        nlargest_ms = _measure_ms(
-            _stdlib_heap_top_k, candidates, effective_k, repeats
-        )
+        nlargest_ms = _measure_ms(_stdlib_heap_top_k, candidates, effective_k, repeats)
         row: dict[str, float | int] = {
             "M": size,
             "custom_heap_ms": heap_ms,
@@ -113,10 +105,7 @@ def benchmark_heap_vs_sort(
             "heapq_nlargest_ms": nlargest_ms,
         }
         results.append(row)
-        print(
-            f"{size:<8} {heap_ms:>10.3f} ms {sort_ms:>10.3f} ms "
-            f"{nlargest_ms:>10.3f} ms"
-        )
+        print(f"{size:<8} {heap_ms:>10.3f} ms {sort_ms:>10.3f} ms {nlargest_ms:>10.3f} ms")
 
     return results
 
@@ -166,14 +155,10 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=10)
     parser.add_argument("--repeats", type=int, default=7)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument(
-        "--output", type=Path, default=Path("benchmarks/heap_vs_sort.png")
-    )
+    parser.add_argument("--output", type=Path, default=Path("benchmarks/heap_vs_sort.png"))
     args = parser.parse_args()
 
-    results = benchmark_heap_vs_sort(
-        k=args.k, repeats=args.repeats, seed=args.seed
-    )
+    results = benchmark_heap_vs_sort(k=args.k, repeats=args.repeats, seed=args.seed)
     save_plot(results, args.output)
 
 
