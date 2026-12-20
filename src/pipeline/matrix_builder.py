@@ -1,8 +1,5 @@
-"""Module for building and serializing the item-item co-occurrence CSR matrix.
 
-Computes pairwise co-occurrence frequencies from interactions using optimized
-bipartite incidence matrix multiplication to eliminate memory overhead.
-"""
+"""Build and serialize an item-item co-occurrence CSR matrix."""
 
 import json
 import logging
@@ -13,29 +10,37 @@ import numpy as np
 import polars as pl
 import scipy.sparse as sp
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
 
 def build_index_mappings(
     df: pl.DataFrame | pl.LazyFrame,
 ) -> tuple[dict[int, int], dict[int, int]]:
-    """Builds bidirectional mappings between product_id and zero-based matrix indices.
-
-    Args:
-        df: DataFrame or LazyFrame containing a 'product_id' column.
-
-    Returns:
-        Tuple of (item_to_idx, idx_to_item).
-    """
+    """Build mappings between product IDs and contiguous matrix indices."""
     if isinstance(df, pl.LazyFrame):
-        df = df.select("product_id").unique().collect()
+        unique_products = (
+            df.select("product_id")
+            .unique()
+            .sort("product_id")
+            .collect()
+        )
+    else:
+        unique_products = (
+            df.select("product_id")
+            .unique()
+            .sort("product_id")
+        )
 
-    unique_products = df.select("product_id").unique().sort("product_id")
-    product_ids: list[int] = unique_products["product_id"].to_list()
+    product_ids = unique_products["product_id"].to_list()
 
-    item_to_idx = {int(pid): idx for idx, pid in enumerate(product_ids)}
-    idx_to_item = {idx: int(pid) for idx, pid in enumerate(product_ids)}
+    item_to_idx = {
+        int(product_id): index
+        for index, product_id in enumerate(product_ids)
+    }
+    idx_to_item = {
+        index: product_id
+        for product_id, index in item_to_idx.items()
+    }
 
     return item_to_idx, idx_to_item
 
@@ -44,97 +49,117 @@ def build_cooccurrence_matrix(
     df: pl.DataFrame,
     item_to_idx: dict[int, int],
 ) -> sp.csr_matrix:
-    """Builds a symmetric item co-occurrence CSR matrix with zeroed diagonal.
+    """Build a symmetric item co-occurrence matrix from basket interactions."""
+    if not item_to_idx:
+        raise ValueError("Cannot build a matrix without products")
 
-    Uses order-product bipartite representation.
+    interactions = (
+        df.select(["order_id", "product_id"])
+        .unique(subset=["order_id", "product_id"])
+    )
 
-    Args:
-        df: Polars DataFrame with 'order_id' and 'product_id'.
-        item_to_idx: Mapping from product_id to contiguous index.
+    orders = (
+        interactions.select("order_id")
+        .unique()
+        .sort("order_id")
+        .with_row_index("order_idx")
+    )
 
-    Returns:
-        Symmetric scipy.sparse.csr_matrix of shape (N, N) with float32 values.
-    """
-    n_items = len(item_to_idx)
-
-    # 1. Формируем непрерывные 0-based индексы для заказов через Polars
-    orders_df = df.select("order_id").unique().with_row_index("order_idx")
-    n_orders = len(orders_df)
-
-    # 2. Быстрый маппинг индексов через join
-    items_df = pl.DataFrame(
+    items = pl.DataFrame(
         {
             "product_id": list(item_to_idx.keys()),
             "item_idx": list(item_to_idx.values()),
         },
-        schema={"product_id": pl.UInt32, "item_idx": pl.UInt32},
+        schema={
+            "product_id": pl.UInt32,
+            "item_idx": pl.UInt32,
+        },
     )
 
-    indexed_df = (
-        df.select(["order_id", "product_id"])
-        .join(orders_df, on="order_id", how="inner")
-        .join(items_df, on="product_id", how="inner")
+    indexed = (
+        interactions
+        .join(orders, on="order_id", how="inner")
+        .join(items, on="product_id", how="inner")
     )
 
-    row_indices = indexed_df["order_idx"].to_numpy()
-    col_indices = indexed_df["item_idx"].to_numpy()
-    values = np.ones(len(indexed_df), dtype=np.float32)
+    row_indices = indexed["order_idx"].to_numpy()
+    col_indices = indexed["item_idx"].to_numpy()
+    values = np.ones(len(indexed), dtype=np.float32)
 
-    # 3. Создаем матрицу инцидентности A (Orders x Items)
-    incidence_matrix = sp.csr_matrix(
+    incidence = sp.csr_matrix(
         (values, (row_indices, col_indices)),
-        shape=(n_orders, n_items),
+        shape=(len(orders), len(item_to_idx)),
         dtype=np.float32,
     )
 
-    # 4. Расчет сопокупок
-    cooc_matrix = (incidence_matrix.T @ incidence_matrix).tocsr()
+    cooccurrence = (incidence.T @ incidence).tocsr()
+    cooccurrence.setdiag(0)
+    cooccurrence.eliminate_zeros()
+    cooccurrence.sort_indices()
 
-    # 5. Исключение самосопокупок (обнуление главной диагонали)
-    cooc_matrix.setdiag(0.0)
-    cooc_matrix.eliminate_zeros()
-
-    return cooc_matrix.astype(np.float32)
+    return cooccurrence.astype(np.float32)
 
 
 def run_matrix_builder(
-    interactions_path: Path | str = "data/processed/interactions.parquet",
+    interactions_path: Path | str = "data/processed/splits/train.parquet",
     output_matrix_path: Path | str = "data/processed/matrix.npz",
     output_indices_path: Path | str = "data/processed/item_indices.json",
 ) -> None:
-    """End-to-end pipeline to generate matrix artifacts and mappings."""
+    """Build matrix artifacts using training interactions only."""
     start_time = time.perf_counter()
-    in_file = Path(interactions_path)
+
+    input_file = Path(interactions_path)
     matrix_file = Path(output_matrix_path)
     indices_file = Path(output_indices_path)
+
+    if not input_file.exists():
+        raise FileNotFoundError(f"Training interactions not found: {input_file}")
 
     matrix_file.parent.mkdir(parents=True, exist_ok=True)
     indices_file.parent.mkdir(parents=True, exist_ok=True)
 
-    logger.info("Reading interactions from %s...", in_file)
-    df = pl.read_parquet(in_file, columns=["order_id", "product_id"])
+    logger.info("Reading training interactions from %s", input_file)
 
-    logger.info("Generating bidirectional index mappings...")
+    df = pl.read_parquet(
+        input_file,
+        columns=["order_id", "product_id"],
+    )
+
+    df = df.unique(subset=["order_id", "product_id"])
+
+    logger.info("Building product index mappings")
+
     item_to_idx, idx_to_item = build_index_mappings(df)
 
-    logger.info("Building CSR co-occurrence matrix for %d items...", len(item_to_idx))
+    logger.info(
+        "Building co-occurrence matrix for %d products",
+        len(item_to_idx),
+    )
+
     matrix = build_cooccurrence_matrix(df, item_to_idx)
 
-    logger.info("Saving CSR matrix to %s...", matrix_file)
+    logger.info("Saving matrix to %s", matrix_file)
     sp.save_npz(matrix_file, matrix)
 
-    logger.info("Saving index mappings to %s...", indices_file)
     indices_payload = {
         "item_to_idx": item_to_idx,
-        "idx_to_item": {str(k): v for k, v in idx_to_item.items()},
+        "idx_to_item": {
+            str(index): product_id
+            for index, product_id in idx_to_item.items()
+        },
     }
-    with open(indices_file, "w", encoding="utf-8") as f:
-        json.dump(indices_payload, f, ensure_ascii=False)
+
+    logger.info("Saving index mappings to %s", indices_file)
+
+    with indices_file.open("w", encoding="utf-8") as file:
+        json.dump(indices_payload, file, ensure_ascii=False)
 
     elapsed = time.perf_counter() - start_time
     matrix_size_mb = matrix_file.stat().st_size / (1024 * 1024)
+
     logger.info(
-        "Matrix build completed in %.2f s. Matrix shape: %s, Non-zeros: %d, Size: %.2f MB",
+        "Matrix build completed in %.2f s. Shape: %s, "
+        "non-zeros: %d, size: %.2f MB",
         elapsed,
         matrix.shape,
         matrix.nnz,
@@ -143,4 +168,5 @@ def run_matrix_builder(
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     run_matrix_builder()
