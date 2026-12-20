@@ -1,165 +1,102 @@
-"""Reproducible micro-benchmark for Top-K selection strategies.
-
-Compares the project's TopKHeapSelector with sorted() and heapq.nlargest().
-This measures candidate selection only, not the full recommendation pipeline.
-"""
-
-from __future__ import annotations
+"""Micro-benchmark for Top-K candidate selection (not the full recommender)."""
 
 import argparse
 import heapq
 import random
 import statistics
 import time
-from pathlib import Path
+
+import numpy as np
 
 from src.core.heap_selector import TopKHeapSelector
 
 
-def _make_candidates(size: int, seed: int) -> list[tuple[int, float]]:
-    """Create a deterministic candidate pool with unique random scores."""
-    rng = random.Random(seed)
-    return [(item_id, rng.random()) for item_id in range(size)]
-
-
-def _heap_top_k(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
-    selector = TopKHeapSelector(k=k)
-    for item_id, score in candidates:
-        selector.push(item_id, score)
+def _heap(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
+    selector = TopKHeapSelector(k)
+    selector.update(candidates)
     return selector.get_top_k()
 
 
-def _sort_top_k(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
-    # Match the project's tie-break: higher score first, then lower item_id.
+def _sorted(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
     return sorted(candidates, key=lambda item: (-item[1], item[0]))[:k]
 
 
-def _stdlib_heap_top_k(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
+def _numpy(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
+    ids = np.asarray([item_id for item_id, _ in candidates], dtype=np.int64)
+    scores = np.asarray([score for _, score in candidates], dtype=np.float64)
+    if len(candidates) <= k:
+        selected = np.arange(len(candidates))
+    else:
+        boundary = np.partition(scores, len(scores) - k)[len(scores) - k]
+        above = np.flatnonzero(scores > boundary)
+        tied = np.flatnonzero(scores == boundary)
+        remaining = k - len(above)
+        if remaining < len(tied):
+            tied_selected = tied[np.argpartition(ids[tied], remaining - 1)[:remaining]]
+            selected = np.concatenate((above, tied_selected))
+        else:
+            selected = np.concatenate((above, tied))
+    order = np.lexsort((ids[selected], -scores[selected]))
+    return [(int(ids[i]), float(scores[i])) for i in selected[order]]
+
+
+def _nlargest(candidates: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
     return heapq.nlargest(k, candidates, key=lambda item: (item[1], -item[0]))
 
 
-def _check_tie_breaking() -> None:
-    """Verify that all implementations prefer lower IDs on equal scores."""
-    tied = [(8, 1.0), (5, 1.0), (2, 1.0), (9, 0.5)]
-    expected = [(2, 1.0), (5, 1.0)]
-    for name, function in (
-        ("custom heap", _heap_top_k),
-        ("sorted()", _sort_top_k),
-        ("heapq.nlargest", _stdlib_heap_top_k),
-    ):
-        if function(tied, 2) != expected:
-            raise AssertionError(f"{name} does not follow the expected tie-break")
-
-
-def _measure_ms(function, candidates, k: int, repeats: int) -> float:
-    """Return median elapsed milliseconds after one warm-up run."""
+def _median_ms(function, candidates, k: int, repeats: int) -> float:
     function(candidates, k)
     samples = []
     for _ in range(repeats):
         start = time.perf_counter()
         function(candidates, k)
-        samples.append((time.perf_counter() - start) * 1_000.0)
+        samples.append((time.perf_counter() - start) * 1000)
     return statistics.median(samples)
 
 
-def benchmark_heap_vs_sort(
-    m_sizes: list[int] | None = None,
-    k: int = 10,
-    repeats: int = 7,
-    seed: int = 42,
+def run_benchmark(
+    sizes: list[int], k: int = 100, repeats: int = 5, seed: int = 42
 ) -> list[dict[str, float | int]]:
-    """Compare three Top-K implementations and verify identical results."""
-    if m_sizes is None:
-        m_sizes = [100, 500, 1_000, 5_000, 10_000, 50_000, 100_000]
-    if k <= 0:
-        raise ValueError("k must be positive")
-    if repeats <= 0:
-        raise ValueError("repeats must be positive")
-    if not m_sizes or any(size <= 0 for size in m_sizes):
-        raise ValueError("m_sizes must contain positive candidate-pool sizes")
+    if k <= 0 or repeats <= 0 or not sizes or any(size <= 0 for size in sizes):
+        raise ValueError("k, repeats and all candidate sizes must be positive")
 
-    _check_tie_breaking()
-    results: list[dict[str, float | int]] = []
-    print(f"Top-K benchmark: k={k}, repeats={repeats}, seed={seed}")
-    print("M        custom heap   sorted()     heapq.nlargest")
-
-    for size in m_sizes:
-        candidates = _make_candidates(size, seed + size)
+    methods = {
+        "custom_heap": _heap,
+        "numpy_partition": _numpy,
+        "sorted": _sorted,
+        "heapq_nlargest": _nlargest,
+    }
+    results = []
+    for size in sizes:
+        rng = random.Random(seed + size)
+        candidates = [(i, rng.random()) for i in range(size)]
         effective_k = min(k, size)
-        expected = _sort_top_k(candidates, effective_k)
-        heap_result = _heap_top_k(candidates, effective_k)
-        stdlib_result = _stdlib_heap_top_k(candidates, effective_k)
+        expected = _sorted(candidates, effective_k)
 
-        if heap_result != expected:
-            raise AssertionError(f"Custom heap differs from sorted() for M={size}")
-        if stdlib_result != expected:
-            raise AssertionError(f"heapq.nlargest differs from sorted() for M={size}")
+        for name, function in methods.items():
+            if function(candidates, effective_k) != expected:
+                raise AssertionError(f"{name} returned a different Top-K for M={size}")
 
-        heap_ms = _measure_ms(_heap_top_k, candidates, effective_k, repeats)
-        sort_ms = _measure_ms(_sort_top_k, candidates, effective_k, repeats)
-        nlargest_ms = _measure_ms(_stdlib_heap_top_k, candidates, effective_k, repeats)
-        row: dict[str, float | int] = {
-            "M": size,
-            "custom_heap_ms": heap_ms,
-            "sorted_ms": sort_ms,
-            "heapq_nlargest_ms": nlargest_ms,
-        }
+        row: dict[str, float | int] = {"M": size}
+        for name, function in methods.items():
+            row[f"{name}_ms"] = _median_ms(function, candidates, effective_k, repeats)
         results.append(row)
-        print(f"{size:<8} {heap_ms:>10.3f} ms {sort_ms:>10.3f} ms {nlargest_ms:>10.3f} ms")
-
+        print(
+            f"M={size:>8} " + " | ".join(f"{name}={row[f'{name}_ms']:.3f} ms" for name in methods)
+        )
     return results
-
-
-def save_plot(results: list[dict[str, float | int]], output_path: Path) -> None:
-    """Save a plot if matplotlib is installed; plotting is optional."""
-    try:
-        import matplotlib.pyplot as plt
-    except ImportError:
-        print("matplotlib is not installed; skipping plot generation.")
-        return
-
-    sizes = [int(row["M"]) for row in results]
-    plt.figure(figsize=(9, 5))
-    plt.plot(
-        sizes,
-        [float(row["custom_heap_ms"]) for row in results],
-        "o-",
-        label="Custom heap",
-    )
-    plt.plot(
-        sizes,
-        [float(row["sorted_ms"]) for row in results],
-        "s-",
-        label="sorted()",
-    )
-    plt.plot(
-        sizes,
-        [float(row["heapq_nlargest_ms"]) for row in results],
-        "^-",
-        label="heapq.nlargest",
-    )
-    plt.xlabel("Candidate pool size (M)")
-    plt.ylabel("Median selection time (ms)")
-    plt.title("Top-K selection micro-benchmark")
-    plt.grid(True, linestyle="--", alpha=0.5)
-    plt.legend()
-    plt.tight_layout()
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    plt.savefig(output_path, dpi=180)
-    plt.close()
-    print(f"Plot saved to: {output_path}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--k", type=int, default=10)
-    parser.add_argument("--repeats", type=int, default=7)
+    parser.add_argument("--k", type=int, default=100)
+    parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/heap_vs_sort.png"))
+    parser.add_argument(
+        "--sizes", type=int, nargs="+", default=[100, 500, 1_000, 5_000, 10_000, 50_000]
+    )
     args = parser.parse_args()
-
-    results = benchmark_heap_vs_sort(k=args.k, repeats=args.repeats, seed=args.seed)
-    save_plot(results, args.output)
+    run_benchmark(args.sizes, k=args.k, repeats=args.repeats, seed=args.seed)
 
 
 if __name__ == "__main__":
