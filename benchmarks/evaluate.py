@@ -18,8 +18,8 @@ import numpy as np
 import polars as pl
 import scipy.sparse as sp
 
-from src.pipeline.catalog import CatalogRepository
 from models.retrieval import TwoStageRecommender
+from src.pipeline.catalog import CatalogRepository
 
 
 def leave_one_out_examples(
