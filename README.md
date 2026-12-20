@@ -1,69 +1,120 @@
-# Two-Stage Retail Recommendation System (`two-stage-retail-recsys`)
+# Two-Stage Retail Recommender System
 
-Высокопроизводительный двухстадийный рекомендательный сервис (Candidate Retrieval + Ranking) для персонализации корзины в e-commerce на базе датасета Instacart (32+ млн записей).
+Двухстадийная рекомендательная система для задачи **basket completion** на данных [Instacart Market Basket Analysis](https://www.kaggle.com/competitions/instacart-market-basket-analysis).
 
----
+Система сначала формирует кандидатов на основе совместных покупок товаров (co-occurrence), затем переупорядочивает их с помощью модели Learning-to-Rank. Проект включает подготовку данных, обучение, оценку качества и API для инференса.
 
-## 🛠 Tech Stack
+## Технологический стек
 
-- **Язык и среда:** Python 3.10+
-- **Big Data & Out-of-Core ETL:** Polars, Apache Parquet
-- **Алгоритмическое ядро и структуры данных:** SciPy (CSR Sparse Matrix), NumPy, Binary Min-Heap ($O(N \log K)$)
-- **Сервисный слой:** FastAPI, Pydantic v2, Uvicorn *(Sprint 3)*
-- **Кэширование и хранение:** Redis (паттерн Cache-Aside) *(Sprint 3)*
-- **Контейнеризация и оркестрация:** Docker, Docker Compose *(Sprint 3)*
-- **Инструменты качества и тестирование:** Ruff, Pytest, GitHub Actions CI
+- **Python** — основной язык проекта.
+- **Polars, Parquet** — обработка и хранение табличных данных.
+- **NumPy, SciPy (CSR)** — вычисления и разреженная матрица совместных покупок.
+- **LightGBM (LambdaRank)** — ранжирование кандидатов.
+- **FastAPI, Pydantic, Uvicorn** — HTTP API.
+- **Pytest, Ruff, GitHub Actions** — тестирование, проверка качества кода и CI.
 
----
-
-## 📂 Repository Structure
+## Структура проекта
 
 ```text
-two-stage-retail-recsys/
-├── benchmarks/             # Скрипты нагрузочного тестирования и замера SLA
+.
+├── .github/
+│   └── workflows/          # CI workflows
+├── benchmarks/
+│   ├── benchmark_heap.py   # Сравнение алгоритмов Top-K
+│   └── evaluate.py         # Оценка рекомендательной системы
 ├── data/
-│   └── sample/             # Легковесные микросрезы данных (< 1000 строк) для тестов и CI
+│   └── sample/             # Небольшой пример данных
 ├── docs/
-│   └── adr/                # Архитектурные решения (Architectural Decision Records)
+│   └── HLD.md              # Целевая архитектура и требования
 ├── src/
-│   ├── api/                # Эндпоинты FastAPI, роутинг и схемы валидации Pydantic
-│   ├── core/               # Алгоритмическое ядро: куча (Min-Heap), метрики сходства
-│   ├── infrastructure/     # Инфраструктурные клиенты (Redis, кэширование)
-│   └── pipeline/           # Конвейеры: ETL (Polars), генератор матрицы CSR, каталог
+│   ├── api/
+│   │   ├── app.py          # FastAPI application и endpoints
+│   │   └── main.py         # Инициализация API и загрузка артефактов
+│   ├── core/
+│   │   ├── heap_selector.py
+│   │   └── similarity.py   # Вспомогательные алгоритмы
+│   ├── models/
+│   │   ├── ranker.py       # LightGBM Ranker
+│   │   └── retrieval.py    # Генерация кандидатов
+│   └── pipeline/
+│       ├── etl.py          # Подготовка исходных данных
+│       ├── split.py        # Train/validation/test split
+│       ├── matrix_builder.py
+│       ├── ranker_dataset.py
+│       ├── train_ranker.py
+│       ├── catalog.py
+│       └── recommender.py  # Объединение стадий рекомендаций
 ├── tests/
-│   ├── integration/        # Интеграционные тесты API и кэша
-│   └── unit/               # Модульные тесты алгоритмов и конвейеров
-├── .gitignore              # Правила исключения сырых датасетов, дампов и кэшей
-├── LICENSE                 # Лицензия проекта
-├── README.md               # Документация и витрина репозитория
-└── requirements.txt        # Зафиксированные версии базовых зависимостей
+│   ├── unit/
+│   └── integration/
+├── README.md
+├── requirements.txt
+└── pyproject.toml
 ```
 
----
+Полные исходные данные Instacart и генерируемые артефакты хранятся локально и не включены в репозиторий.
 
-## Quick Start
+## Установка
 
-### 1. Клонирование и переход в проект
 ```bash
 git clone https://github.com/MrMarkus743/two-stage-retail-recsys.git
 cd two-stage-retail-recsys
+
+python -m venv .venv
 ```
 
-### 2. Настройка виртуального окружения
+Активация окружения:
 
-- **Windows (PowerShell):**
-  ```powershell
-  python -m venv venv
-  .\venv\Scripts\Activate.ps1
-  ```
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
 
-- **Linux / macOS:**
-  ```bash
-  python3 -m venv venv
-  source venv/bin/activate
-  ```
-
-### 3. Установка зависимостей
 ```bash
+# Linux / macOS
+source .venv/bin/activate
+```
+
+Установка зависимостей:
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+## Запуск pipeline
+
+Разместите исходные CSV-файлы Instacart в `data/raw/`. Далее выполните этапы подготовки данных и обучения:
+
+```bash
+python -m src.pipeline.etl
+python -m src.pipeline.split
+python -m src.pipeline.matrix_builder
+python -m src.pipeline.catalog
+python -m src.pipeline.ranker_dataset
+python -m src.pipeline.train_ranker
+python -m benchmarks.evaluate
+```
+
+Запуск API:
+
+```bash
+uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Endpoints: `GET /health` и `POST /recommend`.
+
+
+Сравнение реализаций Top-K:
+
+```bash
+python benchmarks/benchmark_heap.py --k 100 --repeats 7
+```
+
+## Текущее состояние проекта
+
+Основной экспериментальный pipeline реализован и запускался на полном наборе Instacart: ETL, разбиение данных, построение CSR-матрицы, генерация обучающих примеров, обучение LambdaRank и тестовая оценка. Реализован также FastAPI-интерфейс.
+
+В последнем зафиксированном эксперименте Candidate Recall@100 составил **0.2843**. Retrieval превзошёл popularity baseline по NDCG@5/10/20, однако обученный Ranker пока не улучшил порядок Retrieval. Это определяет основное направление дальнейшей работы — повышение полноты Retrieval и улучшение признаков ранжирования.
+
+Проект остаётся экспериментальной реализацией, не production-ready решением. Масштабирование обработки данных, мониторинг и deployment требуют дальнейшей работы. `docs/HLD.md` сохраняет целевую архитектуру, требования и планируемые компоненты; его содержание не следует трактовать как перечень уже реализованных возможностей.
