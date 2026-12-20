@@ -70,10 +70,10 @@ def compute_top_popular_products(
     interactions_path: Path | str,
     top_n: int = 100,
 ) -> list[int]:
-    """Calculates global bestsellers based on purchase frequency in interactions.
+    """Calculates product popularity using the supplied interactions dataset.
 
     Args:
-        interactions_path: Path to processed interactions.parquet.
+        interactions_path: Path to the interactions Parquet file.
         top_n: Maximum number of top products to keep.
 
     Returns:
@@ -121,6 +121,9 @@ class CatalogRepository:
         Returns:
             List of recommended product IDs.
         """
+        if limit <= 0:
+            return []
+
         exclude_set = set(exclude_product_ids) if exclude_product_ids else set()
         recommendations: list[int] = []
 
@@ -137,7 +140,7 @@ def run_catalog_pipeline(
     products_path: Path | str = "data/raw/products.csv",
     aisles_path: Path | str = "data/raw/aisles.csv",
     departments_path: Path | str = "data/raw/departments.csv",
-    interactions_path: Path | str = "data/processed/interactions.parquet",
+    interactions_path: Path | str = "data/processed/splits/train.parquet",
     output_catalog_path: Path | str = "data/processed/catalog_metadata.json",
     output_popular_path: Path | str = "data/processed/top_popular.json",
 ) -> None:
@@ -156,8 +159,12 @@ def run_catalog_pipeline(
     with open(out_cat, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False)
 
-    logger.info("Calculating Top-100 popular products from %s...", interactions_path)
-    top_popular = compute_top_popular_products(interactions_path, top_n=100)
+    logger.info(
+        "Calculating Top-100 popular products from training interactions: %s",
+        interactions_path,
+    )
+
+    top_popular = compute_top_popular_products(interactions_path)
 
     logger.info("Serializing top popular products to %s...", out_pop)
     with open(out_pop, "w", encoding="utf-8") as f:

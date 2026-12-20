@@ -1,4 +1,4 @@
-"""High-performance FastAPI serving endpoint for Two-Stage Recommender."""
+"""FastAPI application for the two-stage retail recommender."""
 
 import time
 from typing import Any
@@ -10,20 +10,28 @@ from src.pipeline.recommender import TwoStageRecommender
 
 
 class RecommendRequest(BaseModel):
-    """Request payload for recommendation endpoint."""
+    """Request payload for the recommendation endpoint."""
 
     cart_product_ids: list[int] = Field(
         default_factory=list,
-        description="List of product IDs currently in the cart",
+        description="Product IDs currently present in the basket",
     )
-    top_k: int = Field(default=10, gt=0, le=100, description="Number of items to recommend")
+    top_k: int = Field(
+        default=10,
+        gt=0,
+        le=100,
+        description="Number of products to recommend",
+    )
     max_per_aisle: int = Field(
-        default=2, gt=0, le=10, description="Max products from the same aisle"
+        default=3,
+        gt=0,
+        le=10,
+        description="Maximum number of recommendations from one aisle",
     )
 
 
 class RecommendationItemResponse(BaseModel):
-    """Schema for individual recommended item."""
+    """One recommendation returned by the API."""
 
     product_id: int
     product_name: str
@@ -34,7 +42,7 @@ class RecommendationItemResponse(BaseModel):
 
 
 class RecommendResponse(BaseModel):
-    """Response payload containing recommendations and serving latency."""
+    """Recommendation response with basic serving latency."""
 
     recommendations: list[RecommendationItemResponse]
     count: int
@@ -42,13 +50,19 @@ class RecommendResponse(BaseModel):
 
 
 def create_app(recommender: TwoStageRecommender | None = None) -> FastAPI:
-    """Application factory for FastAPI serving."""
+    """Create the API application.
+
+    The recommender is injected to keep application construction independent
+    from model artifact loading and make endpoint tests deterministic.
+    """
     app = FastAPI(
         title="Two-Stage Retail Recommendation API",
         version="1.0.0",
-        description="Sub-5ms Basket Completion Service via Sparse CSR and Min-Heap",
+        description=(
+            "Basket completion API using co-occurrence candidate retrieval, "
+            "LightGBM ranking, and popularity fallback."
+        ),
     )
-
     app.state.recommender = recommender
 
     @app.get("/health", status_code=status.HTTP_200_OK)
@@ -86,7 +100,6 @@ def create_app(recommender: TwoStageRecommender | None = None) -> FastAPI:
             ) from err
 
         latency_ms = (time.perf_counter() - start_time) * 1000.0
-
         response_items = [
             RecommendationItemResponse(
                 product_id=item.product_id,
@@ -108,4 +121,7 @@ def create_app(recommender: TwoStageRecommender | None = None) -> FastAPI:
     return app
 
 
+# Model artifacts are loaded by the serving entry point and injected here.
+# Keeping the module-level app uninitialized allows imports and tests to work
+# when trained artifacts are not present.
 app = create_app()
