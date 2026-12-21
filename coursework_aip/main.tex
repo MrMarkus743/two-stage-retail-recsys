@@ -1,0 +1,63 @@
+% !TEX program = xelatex
+\documentclass{timcw}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+% Таблицы
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+% Ссылки и закладки PDF
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% Улучшение переносов
+\setlength{\emergencystretch}{3em}
+
+% Данные титульного листа
+\cwtopic{Проектирование и оптимизация алгоритмического ядра двухстадийной фильтрации на базе разреженных матриц и очередей с приоритетом}
+
+\cwcourse{2}
+\cwgroup{ДЭ 18-25}
+\cwstudent{Подлесных Марк Владимирович}
+\cwcityyear{Москва, 2026}
+\cwdirection{09.03.03 Прикладная информатика}
+\cwprofile{Программные решения для бизнеса}
+
+\begin{document}
+
+% Титульный лист.
+\cwtitle
+
+% Содержание.
+\tableofcontents
+
+% Введение.
+\intro
+\input{introduction}
+
+% Глава 1. Теоретическая часть.
+\chapter{Теоретические основы алгоритмов двухстадийной фильтрации}
+\input{chapter1}
+
+% Глава 2. Практическая часть.
+\chapter{Проектирование и реализация алгоритмического ядра}
+\input{chapter2}
+
+% Заключение.
+\conclusion
+\input{conclusion}
+
+% Список использованных источников.
+\clearpage
+\centeredrefname
+\addcontentsline{toc}{chapter}{Список использованных источников}
+\nocite{*}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+
+\end{document}

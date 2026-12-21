@@ -1,0 +1,68 @@
+\begin{thebibliography}{10}
+
+\bibitem{jarvelin2002cumulated}
+Kalervo Järvelin and Jaana Kekäläinen.
+\newblock Cumulated gain-based evaluation of {IR} techniques.
+\newblock {\em ACM Transactions on Information Systems}, 20(4):422--446, 2002.
+
+\bibitem{burges2010ranknet}
+Christopher J.~C. Burges.
+\newblock From {RankNet} to {LambdaRank} to {LambdaMART}: An overview.
+\newblock Technical Report MSR-TR-2010-82, Microsoft Research, 2010.
+
+\bibitem{burges2005learning}
+Christopher J.~C. Burges, Tal Shaked, Erin Renshaw, Ari Lazier, Matt Deeds,
+  Nicole Hamilton, and Greg Hullender.
+\newblock Learning to rank using gradient descent.
+\newblock In {\em Proceedings of the 22nd International Conference on Machine
+  Learning}, pages 89--96, 2005.
+
+\bibitem{scipy_csr}
+The SciPy Community.
+\newblock {\em {SciPy}: Compressed Sparse Row Matrix}.
+\newblock Документация SciPy. Дата обращения:
+  21.12.2026.
+
+\bibitem{scipy_sparse}
+The SciPy Community.
+\newblock {\em {SciPy}: Sparse Arrays}.
+\newblock Руководство пользователя SciPy. Дата
+  обращения: 21.12.2026.
+
+\bibitem{numpy_partition}
+NumPy Developers.
+\newblock {\em {NumPy}: numpy.partition}.
+\newblock Справочная документация NumPy. Дата
+  обращения: 21.12.2026.
+
+\bibitem{python_heapq}
+Python Software Foundation.
+\newblock {\em heapq --- Heap Queue Algorithm}.
+\newblock Документация стандартной библиотеки
+  Python. Дата обращения: 21.12.2026.
+
+\bibitem{polars_lazy}
+Polars.
+\newblock {\em {Polars}: Lazy API}.
+\newblock Руководство пользователя Polars. Дата
+  обращения: 21.12.2026.
+
+\bibitem{lightgbm}
+Microsoft and LightGBM Contributors.
+\newblock {\em {LightGBM}: Python Package Introduction}.
+\newblock Документация LightGBM. Дата обращения:
+  21.12.2026.
+
+\bibitem{instacart_kaggle}
+{Instacart}.
+\newblock Instacart market basket analysis.
+\newblock Kaggle competition.
+\newblock Набор данных и описание соревнования.
+  Дата обращения: 21.12.2026.
+
+\bibitem{cormen2022}
+Thomas~H. Cormen, Charles~E. Leiserson, Ronald~L. Rivest, and Clifford Stein.
+\newblock {\em Introduction to Algorithms}.
+\newblock The MIT Press, 4 edition, 2022.
+
+\end{thebibliography}

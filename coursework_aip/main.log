@@ -1,0 +1,1495 @@
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.12.20)  21 DEC 2026 08:12
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./main.tex
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(timcw.cls
+Document Class: timcw 2026/11/06 v1.0 Class for course work
+(A:\latex\tex/latex/extsizes\extreport.cls
+Document Class: extreport 1996/10/08 v1.0 Non Standard LaTeX document class
+(A:\latex\tex/latex/extsizes\size14.clo
+File: size14.clo 1999/11/11 v1.4a NON-Standard LaTeX file (size option)
+) (A:\latex\tex/latex/base\exscale.sty
+Package: exscale 2025/06/05 v2.1i Standard LaTeX package exscale
+LaTeX Font Info:    Redeclaring symbol font `largesymbols' on input line 57.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/cmex/m/n on input line 57.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/cmex/m/n on input line 57.
+\big@size=\dimen148
+)
+\c@part=\count271
+\c@chapter=\count272
+\c@section=\count273
+\c@subsection=\count274
+\c@subsubsection=\count275
+\c@paragraph=\count276
+\c@subparagraph=\count277
+\c@figure=\count278
+\c@table=\count279
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen149
+) (A:\latex\tex/latex/geometry\geometry.sty
+Package: geometry 2026/11/15 v6.2 Page Geometry
+
+(A:\latex\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+) (A:\latex\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+(A:\latex\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count280
+\Gm@cntv=\count281
+\c@Gm@tempcnt=\count282
+\Gm@bindingoffset=\dimen150
+\Gm@wd@mp=\dimen151
+\Gm@odd@mp=\dimen152
+\Gm@even@mp=\dimen153
+\Gm@layoutwidth=\dimen154
+\Gm@layoutheight=\dimen155
+\Gm@layouthoffset=\dimen156
+\Gm@layoutvoffset=\dimen157
+\Gm@dimlist=\toks18
+
+(A:\latex\tex/latex/geometry\geometry.cfg))
+(A:\latex\tex/latex/fontspec\fontspec.sty
+(A:\latex\tex/latex/l3packages/xparse\xparse.sty
+(A:\latex\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+
+(A:\latex\tex/latex/l3backend\l3backend-xetex.def
+File: l3backend-xetex.def 2025-10-09 L3 backend support: XeTeX
+\g__graphics_track_int=\count283
+\g__pdfannot_backend_int=\count284
+\g__pdfannot_backend_link_int=\count285
+))
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+Package: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+
+(A:\latex\tex/latex/fontspec\fontspec-xetex.sty
+Package: fontspec-xetex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTe
+X
+\l__fontspec_script_int=\count286
+\l__fontspec_language_int=\count287
+\l__fontspec_strnum_int=\count288
+\l__fontspec_tmp_int=\count289
+\l__fontspec_tmpa_int=\count290
+\l__fontspec_tmpb_int=\count291
+\l__fontspec_tmpc_int=\count292
+\l__fontspec_em_int=\count293
+\l__fontspec_emdef_int=\count294
+\l__fontspec_strong_int=\count295
+\l__fontspec_strongdef_int=\count296
+\l__fontspec_tmpa_dim=\dimen158
+\l__fontspec_tmpb_dim=\dimen159
+\l__fontspec_tmpc_dim=\dimen160
+
+(A:\latex\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+) (A:\latex\tex/latex/fontspec\fontspec.cfg))) (A:\latex\tex/latex/polyglossia\
+polyglossia.sty
+Package: polyglossia 2026/09/11 v2.13 Modern multilingual typesetting with XeLa
+TeX and LuaLaTeX
+
+(A:\latex\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count297
+)
+\l_xpg_alias_keyvals_int=\count298
+
+(A:\latex\tex/latex/polyglossia\gloss-latex.ldf
+File: gloss-latex.ldf 2026/09/11 v2.13 polyglossia: module for default language
+
+))
+
+Package fontspec Info: 
+(fontspec)             Font family 'PTF55F.ttf(0)' created for font
+(fontspec)             'PTF55F.ttf' with options
+(fontspec)             [Ligatures=TeX,Ligatures=TeX,Path=fonts/,BoldFont=PTF75F
+.ttf,ItalicFont=PTF56F.ttf,BoldItalicFont=PTF76F.ttf].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF55F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF75F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF56F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF76F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'PTS55F.ttf(0)' created for font
+(fontspec)             'PTS55F.ttf' with options
+(fontspec)             [Ligatures=TeX,Ligatures=TeX,Path=fonts/,BoldFont=PTS75F
+.ttf,ItalicFont=PTS56F.ttf,BoldItalicFont=PTS76F.ttf].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS55F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS75F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS56F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS76F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'PTM55F.ttf(0)' created for font
+(fontspec)             'PTM55F.ttf' with options
+(fontspec)             [Ligatures=TeX,WordSpace={1,0,0},HyphenChar=None,Punctua
+tionSpace=WordSpace,Path=fonts/,BoldFont=PTM75F.ttf].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTM55F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTM75F.ttf]/OT:script=latn;language=dflt;mapp
+ing=tex-text;"
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'PTF55F.ttf(1)' created for font
+(fontspec)             'PTF55F.ttf' with options
+(fontspec)             [Ligatures=TeX,Path=fonts/,Script=Cyrillic,BoldFont=PTF7
+5F.ttf,ItalicFont=PTF56F.ttf,BoldItalicFont=PTF76F.ttf].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF55F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF75F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF56F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTF76F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'PTS55F.ttf(1)' created for font
+(fontspec)             'PTS55F.ttf' with options
+(fontspec)             [Ligatures=TeX,Path=fonts/,Script=Cyrillic,BoldFont=PTS7
+5F.ttf,ItalicFont=PTS56F.ttf,BoldItalicFont=PTS76F.ttf].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS55F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS75F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS56F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[fonts/PTS76F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'PTM55F.ttf(1)' created for font
+(fontspec)             'PTM55F.ttf' with options
+(fontspec)             [Ligatures=TeX,Path=fonts/,Script=Cyrillic,BoldFont=PTM7
+5F.ttf].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTM55F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[fonts/PTM75F.ttf]/OT:script=cyrl;language=dflt;mapp
+ing=tex-text;"
+
+
+(A:\latex\tex/latex/polyglossia\gloss-russian.ldf
+File: gloss-russian.ldf 2026/09/11 v2.13 polyglossia: module for Russian
+
+(A:\latex\tex/latex/polyglossia\xpg-cyrillicnumbers.sty
+Package: xpg-cyrillicnumbers 2019/11/15 v0.2 Formatting of Cyrillic alphabetic 
+numbers
+)
+(A:\latex\tex/latex/polyglossia\babelsh.def
+File: babelsh.def 2022/06/21 Babel common definitions for shorthands
+ Taken verbatim from babel files (2022/06/06 v3.76)
+)
+Package babel Info: Making " an active character on input line 118.
+)
+
+Package polyglossia Info: Default language is russian
+
+
+(A:\latex\tex/latex/t2\misccorr.sty
+Package: misccorr 1999/09/23 v0.1 misc corrections for russian typesetting
+ (A:\latex\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(A:\latex\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks19
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(A:\latex\tex/latex/tools\enumerate.sty
+Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\@enLab=\toks20
+)
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 29 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 38 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 40 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 40 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 40 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 40 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 40 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 40 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 40 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 47 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 48 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 49 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 50 replaced by U+FFFD.
+\c@rlistctr=\count299
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 228 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 266 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 304 replaced by U+FFFD.
+)
+(A:\latex\tex/latex/tools\indentfirst.sty
+Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
+)
+(A:\latex\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(A:\latex\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (A:\latex\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (A:\latex\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 106.
+
+(A:\latex\tex/latex/graphics-def\xetex.def
+File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
+))
+\Gin@req@height=\dimen161
+\Gin@req@width=\dimen162
+)
+(A:\latex\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(A:\latex\tex/latex/titlesec\titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box53
+\beforetitleunit=\skip51
+\aftertitleunit=\skip52
+\ttl@plus=\dimen163
+\ttl@minus=\dimen164
+\ttl@toksa=\toks21
+\titlewidth=\dimen165
+\titlewidthlast=\dimen166
+\titlewidthfirst=\dimen167
+)
+(A:\latex\tex/latex/tocloft\tocloft.sty
+Package: tocloft 2026-10-30 v3.0d parameterised ToC, etc., typesetting
+Package tocloft Info: The document has chapter divisions on input line 63.
+\cftparskip=\skip53
+\cftbeforetoctitleskip=\skip54
+\cftaftertoctitleskip=\skip55
+\cftbeforepartskip=\skip56
+\cftpartnumwidth=\skip57
+\cftpartindent=\skip58
+\cftbeforechapskip=\skip59
+\cftchapindent=\skip60
+\cftchapnumwidth=\skip61
+\cftbeforesecskip=\skip62
+\cftsecindent=\skip63
+\cftsecnumwidth=\skip64
+\cftbeforesubsecskip=\skip65
+\cftsubsecindent=\skip66
+\cftsubsecnumwidth=\skip67
+\cftbeforesubsubsecskip=\skip68
+\cftsubsubsecindent=\skip69
+\cftsubsubsecnumwidth=\skip70
+\cftbeforeparaskip=\skip71
+\cftparaindent=\skip72
+\cftparanumwidth=\skip73
+\cftbeforesubparaskip=\skip74
+\cftsubparaindent=\skip75
+\cftsubparanumwidth=\skip76
+\cftbeforeloftitleskip=\skip77
+\cftafterloftitleskip=\skip78
+\cftbeforefigskip=\skip79
+\cftfigindent=\skip80
+\cftfignumwidth=\skip81
+\c@lofdepth=\count300
+\c@lotdepth=\count301
+\cftbeforelottitleskip=\skip82
+\cftafterlottitleskip=\skip83
+\cftbeforetabskip=\skip84
+\cfttabindent=\skip85
+\cfttabnumwidth=\skip86
+)
+\tocchaplen=\skip87
+)
+(A:\latex\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip88
+
+For additional information on amsmath, use the `?' option.
+(A:\latex\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (A:\latex\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks22
+\ex@=\dimen168
+)) (A:\latex\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen169
+)
+(A:\latex\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count302
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count303
+\leftroot@=\count304
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count305
+\DOTSCASE@=\count306
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box54
+\strutbox@=\box55
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen170
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count307
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count308
+\dotsspace@=\muskip17
+\c@parentequation=\count309
+\dspbrk@lvl=\count310
+\tag@help=\toks23
+\row@=\count311
+\column@=\count312
+\maxfields@=\count313
+\andhelp@=\toks24
+\eqnshift@=\dimen171
+\alignsep@=\dimen172
+\tagshift@=\dimen173
+\tagwidth@=\dimen174
+\totwidth@=\dimen175
+\lineht@=\dimen176
+\@envbody=\toks25
+\multlinegap=\skip89
+\multlinetaggap=\skip90
+\mathdisplay@stack=\toks26
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (A:\latex\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen177
+\ar@mcellbox=\box56
+\extrarowheight=\dimen178
+\NC@list=\toks27
+\extratabsurround=\skip91
+\backup@length=\skip92
+\ar@cellbox=\box57
+)
+(A:\latex\tex/latex/tools\tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+\TX@col@width=\dimen179
+\TX@old@table=\dimen180
+\TX@old@col=\dimen181
+\TX@target=\dimen182
+\TX@delta=\dimen183
+\TX@cols=\count314
+\TX@ftn=\toks28
+) (A:\latex\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip93
+\LTright=\skip94
+\LTpre=\skip95
+\LTpost=\skip96
+\LTchunksize=\count315
+\LTcapwidth=\dimen184
+\LT@head=\box58
+\LT@firsthead=\box59
+\LT@foot=\box60
+\LT@lastfoot=\box61
+\LT@gbox=\box62
+\LT@cols=\count316
+\LT@rows=\count317
+\c@LT@tables=\count318
+\c@LT@chunks=\count319
+\LT@p@ftn=\toks29
+) (A:\latex\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen185
+\lightrulewidth=\dimen186
+\cmidrulewidth=\dimen187
+\belowrulesep=\dimen188
+\belowbottomsep=\dimen189
+\aboverulesep=\dimen190
+\abovetopsep=\dimen191
+\cmidrulesep=\dimen192
+\cmidrulekern=\dimen193
+\defaultaddspace=\dimen194
+\@cmidla=\count320
+\@cmidlb=\count321
+\@aboverulesep=\dimen195
+\@belowrulesep=\dimen196
+\@thisruleclass=\count322
+\@lastruleclass=\count323
+\@thisrulewidth=\dimen197
+)
+(A:\latex\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(A:\latex\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(A:\latex\tex/generic/kvdefinekeys\kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(A:\latex\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(A:\latex\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(A:\latex\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(A:\latex\tex/generic/infwarerr\infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+))
+(A:\latex\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(A:\latex\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(A:\latex\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(A:\latex\tex/generic/gettitlestring\gettitlestring.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+
+(A:\latex\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+))
+\c@section@level=\count324
+)
+(A:\latex\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen198
+\Hy@linkcounter=\count325
+\Hy@pagecounter=\count326
+
+(A:\latex\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+)
+(A:\latex\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count327
+
+(A:\latex\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count328
+ (A:\latex\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen199
+
+(A:\latex\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(A:\latex\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count329
+\Field@Width=\dimen256
+\Fld@charsize=\dimen257
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count330
+\c@Item=\count331
+\c@Hfootnote=\count332
+)
+Package hyperref Info: Driver (autodetected): hxetex.
+
+(A:\latex\tex/latex/hyperref\hxetex.def
+File: hxetex.def 2025-07-12 v7.01o Hyperref driver for XeTeX
+\pdfm@box=\box63
+\c@Hy@AnnotLevel=\count333
+\HyField@AnnotCount=\count334
+\Fld@listcount=\count335
+\c@bookmark@seq@number=\count336
+
+(A:\latex\tex/latex/rerunfilecheck\rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(A:\latex\tex/generic/uniquecounter\uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip97
+)
+(A:\latex\tex/latex/bookmark\bookmark.sty
+Package: bookmark 2026-10-17 v1.33 PDF bookmarks (HO)
+
+(A:\latex\tex/latex/bookmark\bkm-xetex.def
+File: bkm-xetex.def 2026-10-17 v1.33 bookmark driver for xetex (HO)
+\BKM@id=\count337
+)) (main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* driver: xetex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(85.35826pt, 483.69687pt, 28.45274pt)
+* v-part:(T,H,B)=(56.9055pt, 717.00946pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=483.69687pt
+* \textheight=717.00946pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-54.36449pt
+* \headheight=14.0pt
+* \headsep=25.0pt
+* \topskip=14.0pt
+* \footskip=30.0pt
+* \marginparwidth=24.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=12.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+Package fontspec Info: 
+(fontspec)             Adjusting the maths setup (use [no-math] to avoid
+(fontspec)             this).
+
+\symlegacymaths=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 30.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 30.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 30.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 30.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 30.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 30.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 30.
+LaTeX Font Info:    Redeclaring math accent \check on input line 30.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 30.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 30.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 30.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 30.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 30.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/PTF55F.ttf(0)/m/n on input line 30.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 30.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/PTF55F.ttf(0)/m/n on input line 30.
+
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  TU/PTF55F.ttf(0)/m/n --> TU/PTF55F.ttf(0)/m/n on input 
+line 30.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> TU/PTF55F.ttf(0)/m/it on input line 30
+.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> TU/PTF55F.ttf(0)/b/n on input line 30.
+
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/PTS55F.ttf(0)/m/n on input line 30.
+
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/PTM55F.ttf(0)/m/n on input line 30.
+
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  TU/PTF55F.ttf(0)/m/n --> TU/PTF55F.ttf(0)/b/n on input 
+line 30.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> TU/PTF55F.ttf(0)/b/it on input line 3
+0.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/PTS55F.ttf(0)/b/n on input line 30
+.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/PTM55F.ttf(0)/b/n on input line 30.
+
+Package hyperref Info: Link coloring OFF on input line 30.
+File: tim-logo.png Graphic file (type bmp)
+<tim-logo.png>
+LaTeX Font Info:    Trying to load font information for U+msa on input line 33.
+
+(A:\latex\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 33.
+
+ (A:\latex\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--33
+
+ []
+
+[1
+
+
+] (main.toc [2
+
+])
+\tf@toc=\write3
+\openout3 = `main.toc'.
+
+ [3] (introduction.tex
+Underfull \hbox (badness 2326) in paragraph at lines 1--8
+\TU/PTF55F.ttf(1)/m/n/14.4 В такой постановке система должна определить, какие 
+позиции с
+ []
+
+
+Underfull \hbox (badness 4492) in paragraph at lines 9--18
+\TU/PTF55F.ttf(1)/m/n/14.4 Retrieval формирует ограниченное множество товаров-к
+андидатов,
+ []
+
+
+Underfull \hbox (badness 1748) in paragraph at lines 9--18
+\TU/PTF55F.ttf(1)/m/n/14.4 используя информацию о совместных покупках. На второ
+й стадии
+ []
+
+
+Underfull \hbox (badness 2772) in paragraph at lines 9--18
+\TU/PTF55F.ttf(1)/m/n/14.4 модель ранжирования уточняет порядок кандидатов с уч
+ётом до-
+ []
+
+[4
+
+]
+Underfull \hbox (badness 2189) in paragraph at lines 39--48
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Актуальность работы определяется необходимостью ис
+следовать
+ []
+
+
+Underfull \hbox (badness 1466) in paragraph at lines 39--48
+\TU/PTF55F.ttf(1)/m/n/14.4 алгоритмические решения, лежащие в основе двухстадий
+ной реко-
+ []
+
+
+Underfull \hbox (badness 2351) in paragraph at lines 39--48
+\TU/PTF55F.ttf(1)/m/n/14.4 разреженных данных, формирование множества кандидато
+в и эф-
+ []
+
+[5]
+Underfull \hbox (badness 1960) in paragraph at lines 77--80
+\TU/PTF55F.ttf(1)/m/n/14.4 тернативными реализациями отбора Top-K, проанализиро
+вать
+ []
+
+
+Underfull \hbox (badness 2689) in paragraph at lines 84--92
+[]\TU/PTF55F.ttf(1)/m/n/14.4 В работе используются методы анализа алгоритмов и 
+структур
+ []
+
+
+Underfull \hbox (badness 5667) in paragraph at lines 84--92
+\TU/PTF55F.ttf(1)/m/n/14.4 Python, модульное тестирование и экспериментальное и
+змерение
+ []
+
+
+Underfull \hbox (badness 7468) in paragraph at lines 84--92
+\TU/PTF55F.ttf(1)/m/n/14.4 производительности. В качестве основы для практическ
+ой части
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 84--92
+\TU/PTF55F.ttf(1)/m/n/14.4 работки табличных данных применяется Polars, для выч
+ислений с
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 84--92
+\TU/PTF55F.ttf(1)/m/n/14.4 разреженными матрицами используется SciPy, а для опе
+раций над
+ []
+
+[6]) [7]
+Глава 1.
+(chapter1.tex [8
+
+]
+Underfull \hbox (badness 2426) in paragraph at lines 45--55
+\TU/PTF55F.ttf(1)/m/n/14.4 тельная стоимость. Увеличение числа кандидатов может
+ повысить
+ []
+
+
+Underfull \hbox (badness 1210) in paragraph at lines 45--55
+\TU/PTF55F.ttf(1)/m/n/14.4 вероятность попадания релевантного товара в список, 
+но одновре-
+ []
+
+
+Underfull \hbox (badness 2573) in paragraph at lines 45--55
+\TU/PTF55F.ttf(1)/m/n/14.4 менно увеличивает объём работы второй стадии. Поэтом
+у размер
+ []
+
+
+Underfull \hbox (badness 3158) in paragraph at lines 45--55
+\TU/PTF55F.ttf(1)/m/n/14.4 различать кандидатов внутри уже сформированного множ
+ества. В
+ []
+
+[9] [10]
+File: csr.png Graphic file (type bmp)
+<csr.png>
+ [11] [12]
+Underfull \hbox (badness 1286) in paragraph at lines 182--193
+\TU/PTF55F.ttf(1)/m/n/14.4 можно использовать минимальную двоичную кучу фиксиро
+ванного
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 182--193
+\TU/PTF55F.ttf(1)/m/n/14.4 восстанавливается свойство кучи. Построение первонач
+альной кучи
+ []
+
+[13] [14]
+Underfull \hbox (badness 2512) in paragraph at lines 256--263
+[][] \OML/cmm/m/it/14.4 n$\TU/PTF55F.ttf(1)/m/n/14.4 . Линейная сложность постр
+оения кучи объясняется тем, что
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 273--280
+[]\TU/PTF55F.ttf(1)/m/n/14.4 При реализации необходимо определить поведение при
+ равных
+ []
+
+
+Underfull \hbox (badness 1648) in paragraph at lines 273--280
+\TU/PTF55F.ttf(1)/m/n/14.4 и порядка обработки элементов. Для воспроизводимого 
+результата
+ []
+
+
+Underfull \hbox (badness 2818) in paragraph at lines 284--291
+\TU/PTF55F.ttf(1)/m/n/14.4 рассматривают временную сложность, характеризующую ч
+исло ос-
+ []
+
+
+Underfull \hbox (badness 3679) in paragraph at lines 284--291
+\TU/PTF55F.ttf(1)/m/n/14.4 дополнительную память. Для сравнения алгоритмов испо
+льзуются
+ []
+
+[15] [16]
+Underfull \hbox (badness 1655) in paragraph at lines 338--345
+\TU/PTF55F.ttf(1)/m/n/14.4 от измерения производительности. Сначала следует убе
+диться, что
+ []
+
+
+Underfull \hbox (badness 2970) in paragraph at lines 346--356
+\TU/PTF55F.ttf(1)/m/n/14.4 качество отбора кандидатов. В рекомендательных систе
+мах одной
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 346--356
+\TU/PTF55F.ttf(1)/m/n/14.4 из подходящих метрик является полнота кандидатов (Ca
+ndidate
+ []
+
+) [17]
+Глава 2.
+(chapter2.tex
+Underfull \hbox (badness 1694) in paragraph at lines 5--11
+\TU/PTF55F.ttf(1)/m/n/14.4 корзины по данным Instacart Market Basket Analysis. 
+Вычислитель-
+ []
+
+
+Underfull \hbox (badness 1107) in paragraph at lines 5--11
+\TU/PTF55F.ttf(1)/m/n/14.4 ный процесс разделён на подготовку данных, построени
+е матрицы
+ []
+
+
+Underfull \hbox (badness 6675) in paragraph at lines 5--11
+\TU/PTF55F.ttf(1)/m/n/14.4 совместных покупок, формирование множества кандидато
+в и их
+ []
+
+
+Underfull \hbox (badness 1728) in paragraph at lines 5--11
+\TU/PTF55F.ttf(1)/m/n/14.4 ранжирование. Такое разделение позволяет повторно ис
+пользовать
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--20
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Исходные таблицы проходят ETL-обработку с использо
+ванием
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 12--20
+\TU/PTF55F.ttf(1)/m/n/14.4 с индексами матрицы создаются два взаимно обратных о
+тображе-
+ []
+
+
+Underfull \hbox (badness 4872) in paragraph at lines 12--20
+\TU/PTF55F.ttf(1)/m/n/14.4 ния: \TU/PTM55F.ttf(1)/m/n/14.4 item_to_idx \TU/PTF5
+5F.ttf(1)/m/n/14.4 и \TU/PTM55F.ttf(1)/m/n/14.4 idx_to_item\TU/PTF55F.ttf(1)/m/
+n/14.4 . Матрица сохраняется в NPZ,
+ []
+
+
+Underfull \hbox (badness 5862) in paragraph at lines 23--24
+[]\TU/PTF55F.ttf(1)/m/n/14.4 подготовка исходных взаимодействий и сохранение Pa
+rquet-
+ []
+
+[18
+
+]
+Overfull \hbox (14.02449pt too wide) in paragraph at lines 47--51
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Для построения матрицы используются поля \TU/PTM55
+F.ttf(1)/m/n/14.4 order_id \TU/PTF55F.ttf(1)/m/n/14.4 и \TU/PTM55F.ttf(1)/m/n/1
+4.4 product_id\TU/PTF55F.ttf(1)/m/n/14.4 .
+ []
+
+
+Underfull \hbox (badness 4505) in paragraph at lines 47--51
+\TU/PTF55F.ttf(1)/m/n/14.4 одной позиции внутри заказа не увеличивал частоту со
+вместной
+ []
+
+[19]
+Underfull \hbox (badness 3250) in paragraph at lines 73--77
+\TU/PTF55F.ttf(1)/m/n/14.4 новременно присутствовали товары $\OML/cmm/m/it/14.4
+ i$ \TU/PTF55F.ttf(1)/m/n/14.4 и $\OML/cmm/m/it/14.4 j$\TU/PTF55F.ttf(1)/m/n/14
+.4 . Матрица симметрична.
+ []
+
+
+Underfull \hbox (badness 1655) in paragraph at lines 78--83
+\TU/PTF55F.ttf(1)/m/n/14.4 содержит CSR-матрицу, а \TU/PTM55F.ttf(1)/m/n/14.4 i
+tem_indices.json \TU/PTF55F.ttf(1)/m/n/14.4 — оба отображения
+ []
+
+
+Underfull \hbox (badness 7576) in paragraph at lines 78--83
+\TU/PTF55F.ttf(1)/m/n/14.4 идентификаторов. Это позволяет загружать готовые дан
+ные при
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 84--92
+\TU/PTF55F.ttf(1)/m/n/14.4 этап использует возможности ленивой обработки Polars
+, однако
+ []
+
+
+Underfull \hbox (badness 2600) in paragraph at lines 95--100
+\TU/PTF55F.ttf(1)/m/n/14.4 матрицы, её квадратная форма, размеры отображений, н
+епрерыв-
+ []
+
+[20]
+Underfull \hbox (badness 1189) in paragraph at lines 144--152
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Для исследования альтернативного способа отбора To
+p-K реали-
+ []
+
+
+Underfull \hbox (badness 6141) in paragraph at lines 144--152
+\TU/PTF55F.ttf(1)/m/n/14.4 зован класс \TU/PTM55F.ttf(1)/m/n/14.4 TopKHeapSelec
+tor\TU/PTF55F.ttf(1)/m/n/14.4 . Он поддерживает ограниченную
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 144--152
+\TU/PTF55F.ttf(1)/m/n/14.4 по размеру минимальную двоичную кучу. Внутренний эле
+мент
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 144--152
+\TU/PTM55F.ttf(1)/m/n/14.4 HeapEntry \TU/PTF55F.ttf(1)/m/n/14.4 хранит идентифи
+катор товара и его оценку. Сравнение
+ []
+
+[21]
+Underfull \hbox (badness 2189) in paragraph at lines 168--174
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Собственная реализация использует стандартный моду
+ль \TU/PTM55F.ttf(1)/m/n/14.4 heapq
+ []
+
+
+Underfull \hbox (badness 7851) in paragraph at lines 184--191
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Для сравнения вариантов отбора подготовлен микробе
+нчмарк
+ []
+
+
+Underfull \hbox (badness 5022) in paragraph at lines 184--191
+\TU/PTM55F.ttf(1)/m/n/14.4 benchmark_heap.py\TU/PTF55F.ttf(1)/m/n/14.4 . Он соп
+оставляет четыре подхода: собствен-
+ []
+
+
+Underfull \hbox (badness 3989) in paragraph at lines 184--191
+\TU/PTF55F.ttf(1)/m/n/14.4 ный \TU/PTM55F.ttf(1)/m/n/14.4 TopKHeapSelector\TU/P
+TF55F.ttf(1)/m/n/14.4 , частичный выбор через NumPy, полную
+ []
+
+
+Underfull \hbox (badness 1902) in paragraph at lines 184--191
+\TU/PTF55F.ttf(1)/m/n/14.4 сортировку и функцию \TU/PTM55F.ttf(1)/m/n/14.4 heap
+q.nlargest\TU/PTF55F.ttf(1)/m/n/14.4 . Эксперимент проводится
+ []
+
+[22]
+Underfull \hbox (badness 10000) in paragraph at lines 198--203
+\TU/PTF55F.ttf(1)/m/n/14.4 замеров выполняется предварительный вызов, затем про
+водится
+ []
+
+
+Underfull \hbox (badness 1400) in paragraph at lines 204--212
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Эксперимент показал, что собственная реализация се
+лектора на
+ []
+
+
+Underfull \hbox (badness 1596) in paragraph at lines 204--212
+\TU/PTF55F.ttf(1)/m/n/14.4 Python не стала самым быстрым вариантом на крупных м
+ассивах.
+ []
+
+
+Underfull \hbox (badness 4156) in paragraph at lines 204--212
+\TU/PTF55F.ttf(1)/m/n/14.4 элементов собственной кучей включает последовательны
+е вызовы
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 213--218
+\TU/PTF55F.ttf(1)/m/n/14.4 нительного исследования. В текущем сценарии, где мас
+сив оценок
+ []
+
+[23]
+Underfull \hbox (badness 3386) in paragraph at lines 229--236
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Проверка алгоритмического ядра включает модульные 
+тесты и
+ []
+
+
+Underfull \hbox (badness 2538) in paragraph at lines 229--236
+\TU/PTF55F.ttf(1)/m/n/14.4 покрывают построение матрицы, проверку отображений и
+ндексов,
+ []
+
+
+Underfull \hbox (badness 2478) in paragraph at lines 229--236
+\TU/PTF55F.ttf(1)/m/n/14.4 вычисление оценок Retrieval, поведение селектора Top
+-K и работу
+ []
+
+
+Underfull \hbox (badness 2452) in paragraph at lines 229--236
+\TU/PTF55F.ttf(1)/m/n/14.4 ка полного конвейера. Каталог интеграционных тестов 
+в текущем
+ []
+
+
+Underfull \hbox (badness 1622) in paragraph at lines 245--254
+\TU/PTF55F.ttf(1)/m/n/14.4 ранжированием: во многих запросах целевой товар не п
+опадает в
+ []
+
+[24])
+Underfull \hbox (badness 3439) in paragraph at lines 292--49
+\TU/PTF55F.ttf(1)/m/n/14.4 дидатов и обосновать выбор алгоритма для текущей реа
+лизации.
+ []
+
+[25] (conclusion.tex
+Underfull \hbox (badness 5345) in paragraph at lines 10--16
+[]\TU/PTF55F.ttf(1)/m/n/14.4 В теоретической части рассмотрены принципы двухста
+дийных
+ []
+
+
+Underfull \hbox (badness 2941) in paragraph at lines 10--16
+\TU/PTF55F.ttf(1)/m/n/14.4 «заказ — товар» и получение матрицы совместной встре
+чаемости
+ []
+
+
+Underfull \hbox (badness 1127) in paragraph at lines 17--24
+[]\TU/PTF55F.ttf(1)/m/n/14.4 В практической части реализована обработка данных 
+Instacart с
+ []
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 17--24
+\TU/PTF55F.ttf(1)/m/n/14.4 использованием Polars и сохранением промежуточных ре
+зультатов
+ []
+
+
+Underfull \hbox (badness 6412) in paragraph at lines 25--35
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Отдельно реализован селектор Top-K на основе миним
+альной
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 25--35
+\TU/PTF55F.ttf(1)/m/n/14.4 полной сортировкой и стандартной функцией \TU/PTM55F
+.ttf(1)/m/n/14.4 heapq.nlargest\TU/PTF55F.ttf(1)/m/n/14.4 .
+ []
+
+
+Underfull \hbox (badness 1917) in paragraph at lines 25--35
+\TU/PTF55F.ttf(1)/m/n/14.4 NumPy эффективнее собственной реализации селектора н
+а Python.
+ []
+
+[26
+
+]) [27] [28] (main.bbl
+Underfull \hbox (badness 6493) in paragraph at lines 4--7
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Kalervo Järvelin and Jaana Kekäläinen.  Cumulated 
+gain-based
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 9--12
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Christopher J. C. Burges.  From RankNet to LambdaR
+ank to
+ []
+
+
+Underfull \hbox (badness 3713) in paragraph at lines 9--12
+\TU/PTF55F.ttf(1)/m/n/14.4 LambdaMART: An overview.  Technical Report MSR-TR-20
+10-82,
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 51--55
+[]\TU/PTF55F.ttf(1)/m/n/14.4 Microsoft and LightGBM Contributors.  \TU/PTF55F.t
+tf(1)/m/it/14.4 LightGBM: Python Package
+ []
+
+[29
+
+
+]) [30] (main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 14704 strings out of 402987
+ 280574 string characters out of 5455975
+ 747708 words of memory out of 5000000
+ 43191 multiletter control sequences out of 15000+600000
+ 631072 words of font info for 101 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 88i,10n,107p,348b,605s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on main.pdf (30 pages).

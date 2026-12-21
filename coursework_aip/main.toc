@@ -1,0 +1,17 @@
+\xpg@aux {}{russian}
+\contentsline {chapter}{Введение}{4}{section*.2}%
+\contentsline {chapter}{\numberline {1.\hspace {0.5em}}Теоретические основы алгоритмов двухстадийной фильтрации}{8}{chapter.1}%
+\contentsline {section}{\numberline {1.1.\relax }Задача дополнения товарной корзины и двухстадийные рекомендательные системы}{8}{section.1.1}%
+\contentsline {section}{\numberline {1.2.\relax }Разреженные матрицы и представление совместных покупок товаров}{9}{section.1.2}%
+\contentsline {section}{\numberline {1.3.\relax }Алгоритмы формирования множества кандидатов и вычисление Top-K}{12}{section.1.3}%
+\contentsline {section}{\numberline {1.4.\relax }Очереди с приоритетом и алгоритмы на основе двоичных куч}{14}{section.1.4}%
+\contentsline {section}{\numberline {1.5.\relax }Оценка алгоритмической сложности и критерии производительности}{15}{section.1.5}%
+\contentsline {chapter}{\numberline {2.\hspace {0.5em}}Проектирование и реализация алгоритмического ядра}{18}{chapter.2}%
+\contentsline {section}{\numberline {2.1.\relax }Архитектура разработанной системы и организация данных}{18}{section.2.1}%
+\contentsline {section}{\numberline {2.2.\relax }Построение разреженной матрицы совместных покупок}{19}{section.2.2}%
+\contentsline {section}{\numberline {2.3.\relax }Реализация алгоритма Retrieval и формирование Top-K кандидатов}{20}{section.2.3}%
+\contentsline {section}{\numberline {2.4.\relax }Реализация и экспериментальное исследование очереди с приоритетом}{22}{section.2.4}%
+\contentsline {section}{\numberline {2.5.\relax }Сравнение алгоритмов отбора Top-K и анализ производительности}{23}{section.2.5}%
+\contentsline {section}{\numberline {2.6.\relax }Тестирование и оценка результатов работы алгоритмического ядра}{24}{section.2.6}%
+\contentsline {chapter}{Заключение}{26}{section*.4}%
+\contentsline {chapter}{Список использованных источников}{29}{section*.4}%
